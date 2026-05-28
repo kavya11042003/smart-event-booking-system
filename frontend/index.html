@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Event Booking</title>
+  <style>
+    body { font-family: Arial; margin: 40px; background: #f5f5f5; }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎟 Smart Event Booking System</h1>
+
+  <div class="card">
+    <h2>Music Concert</h2>
+    <p>Date: June 15</p>
+    <button onclick="bookEvent('Music Concert')">Book Now</button>
+  </div>
+
+  <div class="card">
+    <h2>Tech Conference</h2>
+    <p>Date: July 10</p>
+    <button onclick="bookEvent('Tech Conference')">Book Now</button>
+  </div>
+
+  <script>
+    async function bookEvent(eventName) {
+      const response = await fetch('http://localhost:5000/book', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ event: eventName })
+      });
+
+      const data = await response.json();
+      alert(data.message);
+    }
+  </script>
+</body>
+</html>
